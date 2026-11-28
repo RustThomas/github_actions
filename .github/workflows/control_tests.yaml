@@ -1,6 +1,8 @@
 name: Pytest & flake8 control Push
 
+
 on: push
+
 jobs:
 
   qa:
@@ -8,23 +10,23 @@ jobs:
     name: Check tests
 
     runs-on: ubuntu-24.04
-- name: Install pytest and flake8
 
-  run: |
+    steps:
 
-    pip install pytest
+      - uses: actions/checkout@v4
 
-    pip install flake8
+      - name: Install pytest and flake8
 
+        run: |
 
-- name: Run tests
+          pip install pytest
 
-  run: |
+          pip install flake8
 
-    pytest
+      - name: Run pytest
 
+        run: pytest
 
-- name: Run flake8
+      - name: Run flake8
 
-  uses: py-actions/flake8@v2
-
+        uses: py-actions/flake8@v2
